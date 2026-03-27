@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devoir - Mini Application</title>
+</head>
+<body>
+    <div class="container">
+        <h1>Accueil</h1>
+        <input type="text" placeholder="Votre nom">
+        <button>Dire bonjour</button>
+        <p></p>
+    </div>
+    
+    <script>
+        const input= document.querySelector("input");
+        const btn= document.querySelector("button");
+        const textte= document.querySelector("p")
+
+        btn.addEventListener("click", function(){
+            const nom= input.value.trim();
+            if(nom===""){
+                textte.textContent="Veuillez entrer un nom.";
+                textte.classList.remove("success");
+                textte.classList.add("error");
+            }
+            else{
+                textte.textContent="Bonjour"+nom;
+                textte.classList.remove("error");
+                textte.classList.add("success");
+
+                input.value="";
+            }
+        });
+    </script>
+</body>
+</html>
